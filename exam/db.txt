@@ -1,0 +1,85 @@
+. Создание базы
+
+В phpMyAdmin на вкладке «Базы данных»:
+
+    Имя: passenger_rf
+
+    Сравнение: utf8mb4_general_ci (если нет — utf8_unicode_ci)
+
+Нажать «Создать».
+2. Скрипт (вставляешь целиком в вкладку «SQL»)
+sql
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    login VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    full_name VARCHAR(100) NOT NULL,
+    birth_date DATE NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    is_admin TINYINT DEFAULT 0
+);
+
+CREATE TABLE applications (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    transport_type VARCHAR(50) NOT NULL,
+    start_date DATE NOT NULL,
+    payment_method VARCHAR(50) NOT NULL,
+    status ENUM('Новая', 'Идет обучение', 'Обучение завершено') DEFAULT 'Новая',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE reviews (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    review_text TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+INSERT INTO users (login, password, full_name, birth_date, phone, email, is_admin) VALUES
+('Admin26', MD5('Demo20'), 'Администратор', '2000-01-01', '8-800-000-00-00', 'admin@passenger.ru', 1);
+
+Нажать «Вперед».
+3. Если ошибка FOREIGN KEY
+
+Вставь этот скрипт вместо предыдущего:
+sql
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    login VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    full_name VARCHAR(100) NOT NULL,
+    birth_date DATE NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    is_admin TINYINT DEFAULT 0
+);
+
+CREATE TABLE applications (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    transport_type VARCHAR(50) NOT NULL,
+    start_date DATE NOT NULL,
+    payment_method VARCHAR(50) NOT NULL,
+    status ENUM('Новая', 'Идет обучение', 'Обучение завершено') DEFAULT 'Новая',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE reviews (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    review_text TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO users (login, password, full_name, birth_date, phone, email, is_admin) VALUES
+('Admin26', MD5('Demo20'), 'Администратор', '2000-01-01', '8-800-000-00-00', 'admin@passenger.ru', 1);
+
+4. Данные для входа
+
+    Админ: Admin26 / Demo20
